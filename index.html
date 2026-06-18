@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Parallèle — Bilingual Reader</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header>
+  <a href="/" class="logo">para<em>llèle</em></a>
+  <div class="header-right">
+    <span class="tagline">Side-by-side bilingual reading</span>
+    <button class="theme-toggle" id="theme-toggle" title="Toggle dark mode" aria-label="Toggle dark mode">🌙</button>
+  </div>
+</header>
+
+<main class="app">
+
+  <!-- ── Input panel ── -->
+  <div class="input-panel">
+    <div class="panel-top">
+      <div class="tabs" role="tablist">
+        <button class="tab active" role="tab" data-tab="text">Paste Text</button>
+        <button class="tab" role="tab" data-tab="url">Enter URL</button>
+        <button class="tab" role="tab" data-tab="photos">Upload Photos</button>
+      </div>
+      <select class="lang-select" id="lang-dir" aria-label="Translation direction">
+        <option value="en|fr">English → French</option>
+        <option value="fr|en">French → English</option>
+      </select>
+    </div>
+
+    <!-- Paste text -->
+    <div class="tab-pane active" id="pane-text" role="tabpanel">
+      <textarea id="text-input" placeholder="Paste or type your text here…" spellcheck="false"></textarea>
+    </div>
+
+    <!-- URL -->
+    <div class="tab-pane" id="pane-url" role="tabpanel">
+      <div class="url-row">
+        <input class="url-input" type="url" id="url-input" placeholder="https://poets.org/poem/tincture" spellcheck="false">
+      </div>
+      <p class="url-hint">Works with articles, poems, Wikipedia pages, and most public web content.</p>
+    </div>
+
+    <!-- Photos -->
+    <div class="tab-pane" id="pane-photos" role="tabpanel">
+      <label class="photo-zone" id="photo-zone">
+        <input type="file" id="photo-input" accept="image/*" multiple>
+        <div class="photo-zone-icon">📷</div>
+        <p><strong>Click to upload</strong> or drag &amp; drop photos of book pages<br>
+        Up to 4 pages at a time · JPG, PNG, HEIC</p>
+      </label>
+      <div class="photo-previews" id="photo-previews"></div>
+      <div class="ocr-status" id="ocr-status"></div>
+    </div>
+
+    <div class="panel-footer">
+      <span class="panel-hint" id="panel-hint">Paragraph-level alignment · Preserves sentence structure</span>
+      <div class="btn-row">
+        <button class="btn btn-ghost" id="clear-btn">Clear</button>
+        <button class="btn btn-primary" id="translate-btn">Translate →</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ── Output ── -->
+  <div id="loading-bar" class="loading-bar"></div>
+  <div id="error-banner" class="error-banner"></div>
+
+  <div id="output">
+    <div class="empty-state" id="empty-state">
+      <div class="empty-state-icon">📖</div>
+      <p>Your parallel text will appear here — original on the left, translation on the right, aligned paragraph by paragraph.</p>
+    </div>
+
+    <div id="results" style="display:none;">
+      <div class="results-meta">
+        <div class="results-meta-left">
+          <span class="results-title" id="results-title"></span>
+          <span class="source-badge" id="source-badge"></span>
+        </div>
+        <span class="results-count" id="results-count"></span>
+      </div>
+      <div class="parallel-table">
+        <div class="col-headers">
+          <div class="col-header" id="col-left">English</div>
+          <div class="col-header" id="col-right">Français</div>
+        </div>
+        <div id="segments-container"></div>
+      </div>
+    </div>
+  </div>
+
+</main>
+
+<!-- Tesseract.js for in-browser OCR -->
+<script src="https://cdn.jsdelivr.net/npm/tesseract.js@5/dist/tesseract.min.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
